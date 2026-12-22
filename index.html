@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Yozaver</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Eski lotinda yozing, Windows dasturi harflarni yangi alifboga o‘zi almashtiradi: o' → ö, g' → ğ, sh → ş, ch → ç.">
+<meta property="og:title" content="Yozaver: eski lotinda yozing, yangisi o‘zi chiqadi">
+<meta property="og:description" content="Windows uchun kichik dastur. Klaviatura tilini almashtirish shart emas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23005eb8'/%3E%3Ctext x='16' y='25' font-family='Arial' font-weight='700' font-size='25' text-anchor='middle' fill='%23fff'%3E%C3%96%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:#005eb8;--deep:#00478c;--sun:#ffd23f;--bg:light-dark(#fff,#0f1720);--ink:light-dark(#10202f,#eaf1f8);--soft:light-dark(#52626f,#a8b8c6);--line:light-dark(#cfdae4,#2b3a48);--tint:light-dark(#e4f0fb,#16283a);--link:light-dark(#005eb8,#8cc4ff)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+h1,h2,h3,p,ol,ul{margin:0}
+h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:20px;line-height:1.3;font-weight:800}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+kbd{font:600 15px/1 Figtree,"Segoe UI",sans-serif;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:4px 8px;white-space:nowrap;background:var(--bg)}
+
+.hero{background:var(--blue);color:#fff;padding-top:18px}
+nav{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,68px)}
+nav a{color:#fff;text-decoration:none;padding:10px 0;font-weight:600;font-size:16px}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav .logo{font-weight:800;font-size:20px;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{font-style:normal;background:#fff;color:var(--blue);width:34px;height:34px;border-radius:8px;display:grid;place-items:center;line-height:1}
+#alif{font:inherit;font-weight:600;font-size:16px;line-height:1;color:#fff;background:var(--deep);border:0;border-radius:22px;min-height:44px;padding:0 18px;cursor:pointer}
+#yangi{border-radius:12px;padding:14px 20px;margin-bottom:28px;font-weight:600;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#fff;color:#10202f}
+#yangi.eski{background:var(--sun)}#yangi a{color:#10202f;font-weight:800;padding:8px 0}#yangi[hidden]{display:none}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,5vw,72px);align-items:center}
+.lead{font-size:19px;margin:20px 0 28px;max-width:34em}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--sun);color:#10202f;font-weight:800;font-size:19px;text-decoration:none;border-radius:12px;padding:17px 26px}
+.btn:hover{background:#ffde6e}
+.meta{font-size:15px;margin-top:14px;color:#d9eafa}
+.meta a{color:#fff}
+
+.demo{background:#fff;color:#10202f;border-radius:16px;box-shadow:0 26px 0 -10px var(--deep);overflow:hidden}
+.demo label{display:block;padding:18px 24px 0;font-size:15px;font-weight:600;color:#52626f}
+textarea{display:block;width:100%;height:188px;resize:none;border:0;background:none;color:#10202f;color-scheme:light;font:800 clamp(27px,3.3vw,38px)/1.25 Figtree,"Segoe UI",sans-serif;padding:8px 24px 16px;caret-color:var(--blue)}
+textarea:focus{outline:0}.demo:focus-within{outline:4px solid var(--sun)}
+.keys{background:#e4f0fb;padding:16px 24px 20px;min-height:116px}
+.keys p{font-size:15px;color:#41525f;margin-bottom:10px}
+#keys{display:flex;gap:7px;height:46px;justify-content:flex-start;overflow:hidden}
+#keys b{flex:none;min-width:40px;height:42px;padding:0 10px;display:grid;place-items:center;background:#fff;border-radius:8px;box-shadow:0 3px 0 #a9c3da;font-weight:600;font-size:18px}
+#keys b.on{background:var(--blue);color:#fff;box-shadow:0 3px 0 var(--deep)}
+
+.pairs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin-top:36px}
+.pairs div{padding:22px 0 0 22px;border-left:1px solid var(--line)}
+.pairs div:first-child{border:0;padding-left:0}
+.pairs s{text-decoration:none;color:var(--soft);font-size:26px;font-weight:600}
+.pairs strong{display:block;font-size:clamp(84px,11vw,140px);line-height:1.1;font-weight:800;color:var(--link)}
+.pairs span{color:var(--soft)}
+
+.tint{background:var(--tint)}
+.steps{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.steps p{margin-top:8px}
+.pic{height:176px;border-radius:12px;margin-bottom:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:var(--blue);color:#fff;font-size:15px;line-height:1.35}
+.pic em{font-style:normal;align-self:flex-end;border:2px solid #fff;padding:6px 14px;font-weight:600;border-radius:4px}
+.pic u{text-underline-offset:3px;font-weight:600}
+.pic.w{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.pic.w em{border-color:var(--link)}
+.pic strong{font-size:17px}
+.file{display:flex;gap:12px;align-items:center;font-weight:600;overflow-wrap:anywhere}
+.file i{flex:none;font-style:normal;font-weight:800;font-size:24px;background:var(--blue);color:#fff;width:46px;height:46px;border-radius:10px;display:grid;place-items:center}
+
+.use{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(32px,6vw,90px)}
+.use ul{list-style:none;padding:0}
+.use li{padding:20px 0;border-top:1px solid var(--line)}
+.use li:first-child{border-top:2px solid var(--ink)}
+.use li p{margin-top:6px;color:var(--soft)}
+
+.trust{background:var(--deep);color:#fff}
+.trust .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(32px,6vw,90px)}
+.trust h2{grid-column:1/-1}.trust a{color:var(--sun)}
+.trust p+p{margin-top:14px}
+code{display:block;font:14px/1.5 Consolas,Menlo,monospace;overflow-wrap:anywhere;background:#00376d;border-radius:8px;padding:12px 14px;margin-top:10px}
+
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:19px;padding:18px 0;min-height:44px}
+details p{padding:0 0 20px;max-width:66ch;color:var(--soft)}
+.faq{margin-top:30px}
+footer{background:var(--blue);color:#fff}
+footer .in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+footer h2{max-width:16em}
+@media(max-width:860px){.top,.use,.trust .in{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.pic{max-width:440px}}
+@media(max-width:600px){nav a:not(.logo){display:none}.pairs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.pairs div:nth-child(3){border:0;padding-left:0}.btn{width:100%;justify-content:center;font-size:18px;padding-inline:14px}textarea{height:172px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero band"><div class="in">
+<nav>
+<a class="logo" href="#"><i data-keep>Ö</i>Yozaver</a>
+<a href="#ornatish">O‘rnatish</a><a href="#ishlatish">Ishlatish</a><a href="#savollar">Savollar</a><a href="guruh.html">Telegram guruh</a>
+<button id="alif" type="button" aria-pressed="false" data-keep>Yangi alifboda o‘qish</button>
+</nav>
+<div id="yangi" role="status" hidden></div>
+<div class="top">
+<div>
+<h1>Eski lotinda yozing, yangi alifbo o‘zi chiqadi</h1>
+<p class="lead"><span data-keep>Yozaver</span>: Windows uchun kichik dastur. Siz o‘rgangan usulda yozaverasiz, u to‘rtta harfni yozish paytida almashtiradi. Klaviaturani turkchaga o‘tkazish shart emas.</p>
+<a class="btn" href="Yozaver-Setup.exe" download>Windows uchun yuklab olish</a>
+<p class="meta">Hozircha bepul, 226 KB, sinov versiyasi <span id="ver">1.0.8</span>. <a href="#ornatish">Qanday o‘rnatiladi?</a></p>
+</div>
+<div class="demo">
+<label for="sinov">Shu yerda sinab ko‘ring: eski lotinda yozing</label>
+<textarea id="sinov" spellcheck="false" autocomplete="off" autocapitalize="off" data-keep>Özbekistonda boğ yaşil, çoy şirin</textarea>
+<div class="keys"><p>Siz bosgan tugmalar</p><div id="keys" aria-hidden="true"></div></div>
+</div>
+</div>
+</div></header>
+
+<main>
+<section class="band"><div class="in">
+<h2>To‘rtta harf o‘zgaradi, qolgani joyida</h2>
+<div class="pairs" data-keep>
+<div><s>o'</s><strong>ö</strong><span>o'zbek → özbek</span></div>
+<div><s>g'</s><strong>ğ</strong><span>tog' → toğ</span></div>
+<div><s>sh</s><strong>ş</strong><span>shahar → şahar</span></div>
+<div><s>ch</s><strong>ç</strong><span>choy → çoy</span></div>
+</div>
+</div></section>
+
+<section class="band tint" id="ornatish"><div class="in">
+<h2>Uch qadamda o‘rnatiladi</h2>
+<ol class="steps">
+<li><div class="pic w"><div class="file" data-keep><i>Ö</i>Yozaver-Setup.exe</div><em>Ochish</em></div><h3>Faylni yuklab oling va oching</h3><p>Administrator paroli kerak emas. Brauzer ogohlantirsa, faylni saqlashni tanlang.</p></li>
+<li><div class="pic" data-keep><div><strong>Система Windows защитила ваш компьютер</strong><br><u>Подробнее</u></div><em>Выполнить в любом случае</em></div><h3>Windows ogohlantirsa, davom eting</h3><p>Avval <b data-keep>«Подробнее»</b>, keyin <b data-keep>«Выполнить в любом случае»</b>. Inglizchada: <b data-keep>More info → Run anyway</b>. Dasturda hali pullik raqamli imzo yo‘q, sababi shu.</p></li>
+<li><div class="pic w"><strong>Tayyor</strong><em>Tugatish</em></div><h3>«Tugatish»ni bosing</h3><p>Kichik oyna ochiladi, shu yerning o‘zida sinab ko‘ring. Oynani yopsangiz ham dastur ishlayveradi: ko‘k <b data-keep>Ö</b> belgisi soat yonida turadi (ko‘rinmasa, <b data-keep>^</b> ni bosing). Kompyuter yonganda dastur o‘zi ishga tushadi.</p></li>
+</ol>
+</div></section>
+
+<section class="band" id="ishlatish"><div class="in use">
+<h2>Kerak bo‘lganda bir tugma bilan to‘xtaydi</h2>
+<ul>
+<li><h3>Eski alifbo kerakmi?</h3><p><kbd data-keep>Ctrl</kbd> + <kbd data-keep>Alt</kbd> + <kbd data-keep>L</kbd> ni bosing. Yana bossangiz, qayta yoqiladi. Soat yonidagi <span data-keep>Ö</span> belgisidan yoki ish stolidagi yorliqdan ham boshqarsa bo‘ladi.</p></li>
+<li><h3>Inglizcha so‘z yozyapsizmi?</h3><p><span data-keep>«ş»</span> chiqqan zahoti <kbd data-keep>Backspace</kbd> bosing, u yana <span data-keep>«sh»</span> bo‘ladi. Masalan, <span data-keep>show</span>.</p></li>
+<li><h3>Biror dasturda ishlamasinmi?</h3><p>O‘sha dasturga o‘ting, <span data-keep>Ö</span> belgisini bosib, «… dasturida ishlamasin»ni tanlang. Terminal va kod muharrirlarida boshidan o‘chirilgan.</p></li>
+</ul>
+</div></section>
+
+<section class="band trust"><div class="in">
+<h2>Yozganlaringiz o‘zingizda qoladi</h2>
+<div><p>Harfni almashtirish uchun dastur bosilgan tugmalarni ko‘radi. Lekin ularni saqlamaydi va hech qayerga yubormaydi: unda internetga ulanadigan kod yo‘q.</p><p>Internetni uzib qo‘ysangiz ham dastur to‘liq ishlayveradi.</p></div>
+<div><p>Parol maydonlariga tegmaslikka harakat qiladi. Shunga qaramay, saytga parol yozayotganda dasturni o‘chirib turish ishonchliroq.</p><p>Fayl asl ekanini tekshirish uchun <span data-keep>SHA-256</span>:</p><code data-keep>40c73eca599592210a61cb397a880cc9fb4432046d3623aa95a87f13a11838f7</code></div>
+</div></section>
+
+<section class="band" id="savollar"><div class="in">
+<h2>Savollar</h2>
+<div class="faq">
+<details open><summary>Muammo chiqsa, qayerga yozaman?</summary><p>Telegram guruhimizga: <a href="guruh.html" data-keep>t.me/yangialifbo_uz</a>. Qaysi dasturda, nima yozganingizni va nima chiqqanini ayting. Parolingizni yozmang.</p></details>
+<details open><summary>O‘zbekiston yangi alifboga qachon o‘tadi?</summary><p>Qonun 2026-yil 21-oktabrda imzolangan. Xabarlarga ko‘ra, u 2027-yil 22-aprelda kuchga kiradi.</p></details>
+<details><summary>Klaviatura qaysi tilda turishi kerak?</summary><p>Inglizcha yoki o‘zbekcha lotinda. Ruscha yoki kirillchada yozsangiz, dastur hech narsani o‘zgartirmaydi.</p></details>
+<details><summary>Oldin yozilgan matnni ham almashtiradimi?</summary><p>Yo‘q, faqat yozayotgan paytingizda ishlaydi.</p></details>
+<details><summary>«Ma’no», «she’r» kabi so‘zlar nima bo‘ladi?</summary><p>Tutuq belgisi joyida qoladi: <span data-keep>ma'no, şe'r</span>. <span data-keep>«Is'hoq»</span>dagi <span data-keep>s'h</span> ham o‘zgarmaydi.</p></details>
+<details><summary>Telefon yoki Mac uchun bormi?</summary><p>Hozircha faqat Windows uchun. Windows 10 va 11 ga mo‘ljallangan.</p></details>
+<details><summary>Ba’zi dasturda ishlamayapti, nega?</summary><p>Administrator nomidan ochilgan dasturlarga Windows ruxsat bermaydi. Masofaviy boshqaruv va ekran klaviaturasi orqali yozilgan matnga ham tegmaydi.</p></details>
+<details><summary>Yangi versiya chiqqanini qanday bilaman?</summary><p>Soat yonidagi <span data-keep>Ö</span> belgisini bosib, «Yangi versiyani tekshirish»ni tanlang. Brauzerda shu sahifa ochiladi va versiyangiz eskirgan bo‘lsa, aytadi. Havolada faqat versiya raqami ketadi.</p></details>
+<details><summary>Qanday o‘chirib tashlanadi?</summary><p>Windows sozlamalaridagi dasturlar ro‘yxatidan <span data-keep>«Yozaver»</span>ni topib, o‘chiring.</p></details>
+</div>
+</div></section>
+</main>
+
+<footer class="band"><div class="in"><div><h2>Klaviaturani almashtirmasdan yozing</h2><p class="meta">Savol va xatolar uchun: <a href="guruh.html" data-keep>t.me/yangialifbo_uz</a></p></div><a class="btn" href="Yozaver-Setup.exe" download>Windows uchun yuklab olish</a></div></footer>
+
+<script>
+{
+const MAP={s:'ş',S:'Ş',c:'ç',C:'Ç',o:'ö',O:'Ö',g:'ğ',G:'Ğ'}, APO="'`‘’ʻʼ´";
+const pair=(a,b)=>/^[hH]$/.test(b)&&/^[sScC]$/.test(a)||b&&APO.includes(b)&&/^[oOgG]$/.test(a)?MAP[a]:'';
+const conv=t=>{let r='';for(const c of t){const p=pair(r.slice(-1),c);r=p?r.slice(0,-1)+p:r+c}return r};
+
+// Sinov maydoni: dasturning o'zi kabi ishlaydi
+const box=document.getElementById('sinov'), strip=document.getElementById('keys');
+let keys=[], just=null, timer;
+const draw=()=>{
+  strip.replaceChildren(...keys.map(k=>{const b=document.createElement('b');b.textContent=k.t;if(k.on)b.className='on';return b}));
+  while(keys.length>1&&strip.scrollWidth>strip.clientWidth){keys.shift();strip.firstChild.remove()}
+};
+const key=t=>{keys.push({t:t===' '?'␣':t});draw()};
+const typed=c=>{                       // c hozirgina kursor oldiga yozildi
+  key(c); just=null;
+  const p=box.selectionStart, n=pair(box.value[p-2]||'',c);
+  if(!n)return;
+  just=[box.value[p-2]+c,p-1];
+  box.setRangeText(n,p-2,p,'end');
+  keys.slice(-2).forEach(k=>k.on=1); draw();
+};
+const stop=()=>{clearTimeout(timer);timer=0};
+box.addEventListener('pointerdown',()=>{if(timer){stop();box.value='';keys=[];draw()}});
+box.addEventListener('keydown',e=>{
+  if(timer){stop();box.value='';keys=[]}
+  if(e.key==='Backspace'&&just&&box.selectionStart===just[1]&&box.selectionEnd===just[1]){
+    e.preventDefault(); box.setRangeText(just[0],just[1]-1,just[1],'end'); just=null; key('⌫');
+  }else if(e.key==='Backspace')key('⌫');
+});
+box.addEventListener('input',e=>{
+  if(e.isComposing)return;
+  if(e.inputType==='insertText'&&e.data&&e.data.length===1)typed(e.data);
+  else just=null;
+});
+box.addEventListener('compositionend',()=>{const v=conv(box.value);if(v!==box.value)box.value=v}); // telefon klaviaturalari
+
+const TEXT="O'zbekistonda bog' yashil, choy shirin";
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){
+  box.value=conv(TEXT); "sho'x".split('').forEach(t=>keys.push({t,on:t!=='x'})); draw();
+}else{
+  box.value=''; let i=0;
+  const tick=()=>{
+    box.setRangeText(TEXT[i],box.value.length,box.value.length,'end'); typed(TEXT[i++]);
+    timer=i<TEXT.length?setTimeout(tick,95):0;
+  };
+  timer=setTimeout(tick,350);
+}
+
+// Dastur menyusidan ?v=1.0.4 bilan ochilsa: versiya eskirganmi?
+const mine=new URLSearchParams(location.search).get('v')||'', last=document.getElementById('ver').textContent, note=document.getElementById('yangi');
+if(/^\d{1,4}(\.\d{1,4}){1,3}$/.test(mine)){
+  const a=mine.split('.').map(Number), z=last.split('.').map(Number);
+  let d=0; for(let i=0;i<4&&!d;i++)d=(z[i]||0)-(a[i]||0);
+  const s=document.createElement('span'); note.append(s); note.hidden=false;
+  if(d>0){
+    s.textContent=`Sizda ${mine}, yangi versiya ${last} chiqdi.`; note.className='eski';
+    const l=document.createElement('a'); l.href='Yozaver-Setup.exe'; l.download=''; l.textContent='Yuklab olish'; note.append(l);
+  }else s.textContent=`Sizda eng oxirgi versiya turibdi: ${mine}.`;
+}
+
+// Butun sahifani yangi alifboda ko'rsatish
+const btn=document.getElementById('alif'), nodes=[];
+const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(w.nextNode())if(w.currentNode.data.trim()&&!w.currentNode.parentElement.closest('[data-keep],script'))nodes.push([w.currentNode,w.currentNode.data]);
+btn.addEventListener('click',()=>{
+  const on=btn.getAttribute('aria-pressed')!=='true';
+  btn.setAttribute('aria-pressed',on);
+  btn.textContent=on?'Eski alifboda o‘qish':'Yangi alifboda o‘qish';
+  for(const [n,t] of nodes)n.data=on?conv(t):t;
+});
+}
+</script>
+</body>
+</html>
