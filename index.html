@@ -38,7 +38,7 @@ nav .logo{font-weight:800;font-size:20px;margin-right:auto;display:flex;align-it
 .lead{font-size:19px;margin:20px 0 28px;max-width:34em}
 .btn{display:inline-flex;align-items:center;gap:12px;background:var(--sun);color:#10202f;font-weight:800;font-size:19px;text-decoration:none;border-radius:12px;padding:17px 26px}
 .btn:hover{background:#ffde6e}
-.dl{display:flex;flex-wrap:wrap;gap:12px}.b2{background:#fff}.b2:hover{background:#e4f0fb}.macdan #dm{order:-1;background:var(--sun)}.macdan #dw{background:#fff}
+.dl{display:flex;flex-wrap:wrap;gap:12px;max-width:470px}.dl .btn{flex:1 1 200px;justify-content:center;gap:10px;padding-inline:18px;white-space:nowrap}.dl svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.dl .b3{flex-basis:100%;background:none;color:#fff;border:2px solid #8fc1f0;font-size:17px;font-weight:600;padding-block:12px}.dl .b3:hover{background:#00478c;border-color:#fff}.macdan #ds{display:none}.b2{background:#fff}.b2:hover{background:#e4f0fb}.macdan #dm{order:-1;background:var(--sun)}.macdan #dw{background:#fff}
 .mac{margin-top:52px;padding-top:36px;border-top:2px solid var(--ink)}.mac ol{padding-left:1.3em;margin-top:16px;max-width:72ch}.mac li{padding:6px 0}h2 small{font-size:.6em;color:var(--soft);font-weight:600;letter-spacing:0;white-space:nowrap}
 .meta{font-size:15px;margin-top:14px;color:#d9eafa}
 .meta a{color:#fff}
@@ -108,7 +108,7 @@ footer h2{max-width:16em}
 <div>
 <h1>Eski lotinda yozing, yangi alifbo o‘zi chiqadi</h1>
 <p class="lead"><span data-keep>Yozaver</span>: Windows va Mac uchun kichik dastur. Siz o‘rgangan usulda yozaverasiz, u to‘rtta harfni yozish paytida almashtiradi. Klaviaturani turkchaga o‘tkazish shart emas.</p>
-<div class="dl"><a class="btn" id="dw" href="https://github.com/jasonBro1/yozaver/releases/latest/download/Yozaver-Setup.exe">Windows uchun yuklab olish</a><a class="btn b2" id="dm" href="Yozaver-Mac.dmg" download>Mac uchun yuklab olish</a></div>
+<div class="dl"><a class="btn" id="dw" href="https://github.com/jasonBro1/yozaver/releases/latest/download/Yozaver-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Windows uchun</span></a><a class="btn b2" id="dm" href="Yozaver-Mac.dmg" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg><span>Mac uchun</span></a><a class="btn b3" id="ds" href="https://apps.microsoft.com/detail/9NQJN4RP302B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4zM8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg><span><span data-keep>Microsoft Store</span>’dan olish</span></a></div>
 <p class="meta">Bepul. Windows: <span id="ver">1.0.8</span>, 226 KB. Mac: 1.0.0, 191 KB. Qanday o‘rnatiladi: <a href="#ornatish" data-keep>Windows</a>, <a href="#mac" data-keep>Mac</a></p>
 </div>
 <div class="demo">
@@ -134,7 +134,7 @@ footer h2{max-width:16em}
 <h2>Uch qadamda o‘rnatiladi <small data-keep>Windows</small></h2>
 <ol class="steps">
 <li><div class="pic w"><div class="file" data-keep><i>Ö</i>Yozaver-Setup.exe</div><em>Ochish</em></div><h3>Faylni yuklab oling va oching</h3><p>Administrator paroli kerak emas. Brauzer ogohlantirsa, faylni saqlashni tanlang.</p></li>
-<li><div class="pic" data-keep><div><strong>Система Windows защитила ваш компьютер</strong><br><u>Подробнее</u></div><em>Выполнить в любом случае</em></div><h3>Windows ogohlantirsa, davom eting</h3><p>Avval <b data-keep>«Подробнее»</b>, keyin <b data-keep>«Выполнить в любом случае»</b>. Inglizchada: <b data-keep>More info → Run anyway</b>. Dasturda hali pullik raqamli imzo yo‘q, sababi shu.</p></li>
+<li><div class="pic" data-keep><div><strong>Система Windows защитила ваш компьютер</strong><br><u>Подробнее</u></div><em>Выполнить в любом случае</em></div><h3>Windows ogohlantirsa, davom eting</h3><p>Avval <b data-keep>«Подробнее»</b>, keyin <b data-keep>«Выполнить в любом случае»</b>. Inglizchada: <b data-keep>More info → Run anyway</b>. Dasturda hali pullik raqamli imzo yo‘q, sababi shu.</p><p><a href="https://apps.microsoft.com/detail/9NQJN4RP302B"><span data-keep>Microsoft Store</span>’dan o‘rnatsangiz</a>, bu oyna chiqmaydi. Saytdagi nusxa o‘rnatilgan bo‘lsa, avval uni o‘chiring.</p></li>
 <li><div class="pic w"><strong>Tayyor</strong><em>Tugatish</em></div><h3>«Tugatish»ni bosing</h3><p>Kichik oyna ochiladi, shu yerning o‘zida sinab ko‘ring. Oynani yopsangiz ham dastur ishlayveradi: ko‘k <b data-keep>Ö</b> belgisi soat yonida turadi (ko‘rinmasa, <b data-keep>^</b> ni bosing). Kompyuter yonganda dastur o‘zi ishga tushadi.</p></li>
 </ol>
 <div class="mac" id="mac"><h2>Mac’da o‘rnatish <small data-keep>macOS 11+</small></h2>
