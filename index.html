@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>Yozaver</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Eski lotinda yozing, Windows dasturi harflarni yangi alifboga o‘zi almashtiradi: o' → ö, g' → ğ, sh → ş, ch → ç.">
+<meta name="description" content="Eski lotinda yozing, Yozaver harflarni yangi alifboga o‘zi almashtiradi: o' → ö, g' → ğ, sh → ş, ch → ç.">
 <meta property="og:title" content="Yozaver: eski lotinda yozing, yangisi o‘zi chiqadi">
-<meta property="og:description" content="Windows uchun kichik dastur. Klaviatura tilini almashtirish shart emas.">
+<meta property="og:description" content="Windows va Mac uchun kichik dastur. Klaviatura tilini almashtirish shart emas.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23005eb8'/%3E%3Ctext x='16' y='25' font-family='Arial' font-weight='700' font-size='25' text-anchor='middle' fill='%23fff'%3E%C3%96%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
@@ -38,6 +38,8 @@ nav .logo{font-weight:800;font-size:20px;margin-right:auto;display:flex;align-it
 .lead{font-size:19px;margin:20px 0 28px;max-width:34em}
 .btn{display:inline-flex;align-items:center;gap:12px;background:var(--sun);color:#10202f;font-weight:800;font-size:19px;text-decoration:none;border-radius:12px;padding:17px 26px}
 .btn:hover{background:#ffde6e}
+.dl{display:flex;flex-wrap:wrap;gap:12px}.b2{background:#fff}.b2:hover{background:#e4f0fb}.macdan #dm{order:-1;background:var(--sun)}.macdan #dw{background:#fff}
+.mac{margin-top:52px;padding-top:36px;border-top:2px solid var(--ink)}.mac ol{padding-left:1.3em;margin-top:16px;max-width:72ch}.mac li{padding:6px 0}h2 small{font-size:.6em;color:var(--soft);font-weight:600;letter-spacing:0;white-space:nowrap}
 .meta{font-size:15px;margin-top:14px;color:#d9eafa}
 .meta a{color:#fff}
 
@@ -105,9 +107,9 @@ footer h2{max-width:16em}
 <div class="top">
 <div>
 <h1>Eski lotinda yozing, yangi alifbo o‘zi chiqadi</h1>
-<p class="lead"><span data-keep>Yozaver</span>: Windows uchun kichik dastur. Siz o‘rgangan usulda yozaverasiz, u to‘rtta harfni yozish paytida almashtiradi. Klaviaturani turkchaga o‘tkazish shart emas.</p>
-<a class="btn" href="https://github.com/jasonBro1/yozaver/releases/latest/download/Yozaver-Setup.exe">Windows uchun yuklab olish</a>
-<p class="meta">Bepul, 226 KB, sinov versiyasi <span id="ver">1.0.8</span>. <a href="#ornatish">Qanday o‘rnatiladi?</a></p>
+<p class="lead"><span data-keep>Yozaver</span>: Windows va Mac uchun kichik dastur. Siz o‘rgangan usulda yozaverasiz, u to‘rtta harfni yozish paytida almashtiradi. Klaviaturani turkchaga o‘tkazish shart emas.</p>
+<div class="dl"><a class="btn" id="dw" href="https://github.com/jasonBro1/yozaver/releases/latest/download/Yozaver-Setup.exe">Windows uchun yuklab olish</a><a class="btn b2" id="dm" href="Yozaver-Mac.dmg" download>Mac uchun yuklab olish</a></div>
+<p class="meta">Bepul. Windows: <span id="ver">1.0.8</span>, 226 KB. Mac: 1.0.0, 191 KB. Qanday o‘rnatiladi: <a href="#ornatish" data-keep>Windows</a>, <a href="#mac" data-keep>Mac</a></p>
 </div>
 <div class="demo">
 <label for="sinov">Shu yerda sinab ko‘ring: eski lotinda yozing</label>
@@ -129,12 +131,20 @@ footer h2{max-width:16em}
 </div></section>
 
 <section class="band tint" id="ornatish"><div class="in">
-<h2>Uch qadamda o‘rnatiladi</h2>
+<h2>Uch qadamda o‘rnatiladi <small data-keep>Windows</small></h2>
 <ol class="steps">
 <li><div class="pic w"><div class="file" data-keep><i>Ö</i>Yozaver-Setup.exe</div><em>Ochish</em></div><h3>Faylni yuklab oling va oching</h3><p>Administrator paroli kerak emas. Brauzer ogohlantirsa, faylni saqlashni tanlang.</p></li>
 <li><div class="pic" data-keep><div><strong>Система Windows защитила ваш компьютер</strong><br><u>Подробнее</u></div><em>Выполнить в любом случае</em></div><h3>Windows ogohlantirsa, davom eting</h3><p>Avval <b data-keep>«Подробнее»</b>, keyin <b data-keep>«Выполнить в любом случае»</b>. Inglizchada: <b data-keep>More info → Run anyway</b>. Dasturda hali pullik raqamli imzo yo‘q, sababi shu.</p></li>
 <li><div class="pic w"><strong>Tayyor</strong><em>Tugatish</em></div><h3>«Tugatish»ni bosing</h3><p>Kichik oyna ochiladi, shu yerning o‘zida sinab ko‘ring. Oynani yopsangiz ham dastur ishlayveradi: ko‘k <b data-keep>Ö</b> belgisi soat yonida turadi (ko‘rinmasa, <b data-keep>^</b> ni bosing). Kompyuter yonganda dastur o‘zi ishga tushadi.</p></li>
 </ol>
+<div class="mac" id="mac"><h2>Mac’da o‘rnatish <small data-keep>macOS 11+</small></h2>
+<ol>
+<li><b data-keep>Yozaver-Mac.dmg</b> faylini oching va <b data-keep>Yozaver</b> belgisini <b data-keep>Applications</b> papkasiga torting.</li>
+<li><b data-keep>Applications</b> papkasidan <b data-keep>Yozaver</b>’ni oching. Mac «tekshirib bo‘lmadi» deb to‘ssa, oynani yoping. Ilovada hali Apple imzosi yo‘q, sababi shu.</li>
+<li><b data-keep>System Settings → Privacy &amp; Security</b> (<span data-keep>Конфиденциальность и безопасность</span>) ni oching, pastroqda <b data-keep>Open Anyway</b> (<span data-keep>Всё равно открыть</span>) ni bosing.</li>
+<li>So‘ralganda <b data-keep>Accessibility</b> (<span data-keep>Универсальный доступ</span>) ro‘yxatida <b data-keep>Yozaver</b>’ni yoqing. Bu ruxsatsiz dastur harflarni almashtira olmaydi.</li>
+<li>Ochilgan oynada <span data-keep>shahar</span> deb yozib ko‘ring. <b data-keep>Ö</b> belgisi ekran tepasida turadi. Yoqish va o‘chirish: <kbd data-keep>⌃ Control</kbd> + <kbd data-keep>⌥ Option</kbd> + <kbd data-keep>L</kbd></li>
+</ol></div>
 </div></section>
 
 <section class="band" id="ishlatish"><div class="in use">
@@ -149,7 +159,7 @@ footer h2{max-width:16em}
 <section class="band trust"><div class="in">
 <h2>Yozganlaringiz o‘zingizda qoladi</h2>
 <div><p>Harfni almashtirish uchun dastur bosilgan tugmalarni ko‘radi. Lekin ularni saqlamaydi va hech qayerga yubormaydi: unda internetga ulanadigan kod yo‘q.</p><p>Internetni uzib qo‘ysangiz ham dastur to‘liq ishlayveradi.</p></div>
-<div><p>Parol maydonlariga tegmaslikka harakat qiladi. Shunga qaramay, saytga parol yozayotganda dasturni o‘chirib turish ishonchliroq.</p><p>Fayl asl ekanini tekshirish uchun <span data-keep>SHA-256</span>:</p><code data-keep>40c73eca599592210a61cb397a880cc9fb4432046d3623aa95a87f13a11838f7</code></div>
+<div><p>Parol maydonlariga tegmaslikka harakat qiladi. Shunga qaramay, saytga parol yozayotganda dasturni o‘chirib turish ishonchliroq.</p><p>Windows fayli asl ekanini tekshirish uchun <span data-keep>SHA-256</span>:</p><code data-keep>40c73eca599592210a61cb397a880cc9fb4432046d3623aa95a87f13a11838f7</code></div>
 </div></section>
 
 <section class="band" id="savollar"><div class="in">
@@ -160,15 +170,15 @@ footer h2{max-width:16em}
 <details><summary>Klaviatura qaysi tilda turishi kerak?</summary><p>Inglizcha yoki o‘zbekcha lotinda. Ruscha yoki kirillchada yozsangiz, dastur hech narsani o‘zgartirmaydi.</p></details>
 <details><summary>Oldin yozilgan matnni ham almashtiradimi?</summary><p>Yo‘q, faqat yozayotgan paytingizda ishlaydi.</p></details>
 <details><summary>«Ma’no», «she’r» kabi so‘zlar nima bo‘ladi?</summary><p>Tutuq belgisi joyida qoladi: <span data-keep>ma'no, şe'r</span>. <span data-keep>«Is'hoq»</span>dagi <span data-keep>s'h</span> ham o‘zgarmaydi.</p></details>
-<details><summary>Telefon yoki Mac uchun bormi?</summary><p>Hozircha faqat Windows uchun. Windows 10 va 11 ga mo‘ljallangan.</p></details>
+<details><summary>Qaysi kompyuterlarda ishlaydi?</summary><p>Windows 10 va 11 ga hamda macOS 11 va undan yangi Mac’larga mo‘ljallangan. Telefon uchun hozircha yo‘q.</p></details>
 <details><summary>Ba’zi dasturda ishlamayapti, nega?</summary><p>Administrator nomidan ochilgan dasturlarga Windows ruxsat bermaydi. Masofaviy boshqaruv va ekran klaviaturasi orqali yozilgan matnga ham tegmaydi.</p></details>
 <details><summary>Yangi versiya chiqqanini qanday bilaman?</summary><p>Soat yonidagi <span data-keep>Ö</span> belgisini bosib, «Yangi versiyani tekshirish»ni tanlang. Brauzerda shu sahifa ochiladi va versiyangiz eskirgan bo‘lsa, aytadi. Havolada faqat versiya raqami ketadi.</p></details>
-<details><summary>Qanday o‘chirib tashlanadi?</summary><p>Windows sozlamalaridagi dasturlar ro‘yxatidan <span data-keep>«Yozaver»</span>ni topib, o‘chiring.</p></details>
+<details><summary>Qanday o‘chirib tashlanadi?</summary><p>Windows sozlamalaridagi dasturlar ro‘yxatidan <span data-keep>«Yozaver»</span>ni topib, o‘chiring. Mac’da <span data-keep>Ö</span> menyusidan «Chiqish»ni bosib, ilovani <span data-keep>Applications</span> papkasidan savatga tashlang.</p></details>
 </div>
 </div></section>
 </main>
 
-<footer class="band"><div class="in"><div><h2>Klaviaturani almashtirmasdan yozing</h2><p class="meta">Savol va xatolar uchun: <a href="guruh.html" data-keep>t.me/yozaver_uz</a>. <a href="maxfiylik.html">Maxfiylik siyosati</a></p></div><a class="btn" href="https://github.com/jasonBro1/yozaver/releases/latest/download/Yozaver-Setup.exe">Windows uchun yuklab olish</a></div></footer>
+<footer class="band"><div class="in"><div><h2>Klaviaturani almashtirmasdan yozing</h2><p class="meta">Savol va xatolar uchun: <a href="guruh.html" data-keep>t.me/yozaver_uz</a>. <a href="maxfiylik.html">Maxfiylik siyosati</a></p></div><div class="dl"><a class="btn" href="https://github.com/jasonBro1/yozaver/releases/latest/download/Yozaver-Setup.exe">Windows uchun</a><a class="btn b2" href="Yozaver-Mac.dmg" download>Mac uchun</a></div></div></footer>
 
 <script>
 {
@@ -176,6 +186,8 @@ const MAP={s:'ş',S:'Ş',c:'ç',C:'Ç',o:'ö',O:'Ö',g:'ğ',G:'Ğ'}, APO="'`‘�
 const pair=(a,b)=>/^[hH]$/.test(b)&&/^[sScC]$/.test(a)||b&&APO.includes(b)&&/^[oOgG]$/.test(a)?MAP[a]:'';
 const conv=t=>{let r='';for(const c of t){const p=pair(r.slice(-1),c);r=p?r.slice(0,-1)+p:r+c}return r};
 
+// Mac'dan kirganlarga Mac tugmasi birinchi turadi
+if(/Mac/.test(navigator.platform)&&!navigator.maxTouchPoints)document.documentElement.classList.add('macdan');
 // Sinov maydoni: dasturning o'zi kabi ishlaydi
 const box=document.getElementById('sinov'), strip=document.getElementById('keys');
 let keys=[], just=null, timer;
