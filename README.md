@@ -10,4 +10,4 @@ Klaviatura tilini o‘zgartirish shart emas.
 - Yoqish va o‘chirish: `Ctrl + Alt + L`, soat yonidagi «Ö» belgisi yoki ish stolidagi yorliq
 - Bitta almashtirishni qaytarish: darhol `Backspace`
 
-Windows: 1.2.2, Mac: 1.0.1. Savol va xatolar uchun: [Telegram guruh](https://jasonbro1.github.io/yozaver/guruh.html)
+Windows: 1.2.2, Mac: 1.2.2. Savol va xatolar uchun: [Telegram guruh](https://jasonbro1.github.io/yozaver/guruh.html)
