@@ -92,7 +92,7 @@ footer{background:var(--blue);color:#fff}
 footer .in{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 footer h2{max-width:16em}
 @media(max-width:860px){.top,.use,.trust .in{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.pic{max-width:440px}}
-@media(max-width:600px){nav a:not(.logo){display:none}.pairs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.pairs div:nth-child(3){border:0;padding-left:0}.btn{width:100%;justify-content:center;font-size:18px;padding-inline:14px}textarea{height:172px}}
+@media(max-width:600px){nav a:not(.logo):not(.ogir){display:none}nav .ogir{order:3;width:100%;text-decoration:underline;text-underline-offset:5px}.pairs{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:26px}.pairs div:nth-child(3){border:0;padding-left:0}.btn{width:100%;justify-content:center;font-size:18px;padding-inline:14px}textarea{height:172px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -100,7 +100,7 @@ footer h2{max-width:16em}
 <header class="hero band"><div class="in">
 <nav>
 <a class="logo" href="#"><i data-keep>Ö</i>Yozaver</a>
-<a href="#ornatish">O‘rnatish</a><a href="#ishlatish">Ishlatish</a><a href="#savollar">Savollar</a><a href="guruh.html">Telegram guruh</a>
+<a class="ogir" href="ogirish.html">Matn va faylni o‘girish</a><a href="#ornatish">O‘rnatish</a><a href="#ishlatish">Ishlatish</a><a href="#savollar">Savollar</a><a href="guruh.html">Telegram guruh</a>
 <button id="alif" type="button" aria-pressed="false" data-keep>Yangi alifboda o‘qish</button>
 </nav>
 <div id="yangi" role="status" hidden></div>
@@ -120,6 +120,11 @@ footer h2{max-width:16em}
 </div></header>
 
 <main>
+<section class="band tint" id="ogirish"><div class="in use">
+<div><h2>Oldin yozilgan matnni ham o‘giring</h2></div>
+<div><p style="font-size:19px;max-width:38em">Kirill, eski lotin va yangi alifbo orasida matnni yoki butun <span data-keep>Word</span> faylni o‘giradi. O‘rnatish shart emas, <b>telefonda ham ishlaydi</b>. Fayl hech qayerga yuborilmaydi.</p><p style="margin-top:22px"><a class="btn" href="ogirish.html">Matn yoki faylni o‘girish</a></p></div>
+</div></section>
+
 <section class="band"><div class="in">
 <h2>To‘rtta harf o‘zgaradi, qolgani joyida</h2>
 <div class="pairs" data-keep>
@@ -169,9 +174,9 @@ footer h2{max-width:16em}
 <details open><summary>Muammo chiqsa, qayerga yozaman?</summary><p>Telegram guruhimizga: <a href="guruh.html" data-keep>t.me/yozaver_uz</a>. Qaysi dasturda, nima yozganingizni va nima chiqqanini ayting. Parolingizni yozmang.</p></details>
 <details open><summary>O‘zbekiston yangi alifboga qachon o‘tadi?</summary><p>Qonun 2026-yil 21-oktabrda imzolangan. Xabarlarga ko‘ra, u 2027-yil 22-aprelda kuchga kiradi.</p></details>
 <details><summary>Klaviatura qaysi tilda turishi kerak?</summary><p>Inglizcha yoki o‘zbekcha lotinda. Ruscha yoki kirillchada yozsangiz, dastur hech narsani o‘zgartirmaydi.</p></details>
-<details><summary>Oldin yozilgan matnni ham almashtiradimi?</summary><p>Yo‘q, faqat yozayotgan paytingizda ishlaydi.</p></details>
+<details><summary>Oldin yozilgan matnni ham almashtiradimi?</summary><p>Dastur faqat yozayotgan paytingizda ishlaydi. Tayyor matn va <span data-keep>Word</span> fayllar uchun <a href="ogirish.html">o‘girish sahifasi</a> bor.</p></details>
 <details><summary>«Ma’no», «she’r» kabi so‘zlar nima bo‘ladi?</summary><p>Tutuq belgisi joyida qoladi: <span data-keep>ma'no, şe'r</span>. <span data-keep>«Is'hoq»</span>dagi <span data-keep>s'h</span> ham o‘zgarmaydi.</p></details>
-<details><summary>Qaysi kompyuterlarda ishlaydi?</summary><p>Windows 10 va 11 ga hamda macOS 11 va undan yangi Mac’larga mo‘ljallangan. Telefon uchun hozircha yo‘q.</p></details>
+<details><summary>Qaysi kompyuterlarda ishlaydi?</summary><p>Windows 10 va 11 ga hamda macOS 11 va undan yangi Mac’larga mo‘ljallangan. Telefon uchun dastur hozircha yo‘q, lekin <a href="ogirish.html">matnni o‘girish</a> telefonda ham ishlaydi.</p></details>
 <details><summary>Ba’zi dasturda ishlamayapti, nega?</summary><p>Administrator nomidan ochilgan dasturlarga Windows ruxsat bermaydi. Masofaviy boshqaruv va ekran klaviaturasi orqali yozilgan matnga ham tegmaydi.</p></details>
 <details><summary>Yangi versiya chiqqanini qanday bilaman?</summary><p>Soat yonidagi <span data-keep>Ö</span> belgisini bosib, «Yangi versiyani tekshirish»ni tanlang. Brauzerda shu sahifa ochiladi va versiyangiz eskirgan bo‘lsa, aytadi. Havolada faqat versiya raqami ketadi.</p></details>
 <details><summary>Qanday o‘chirib tashlanadi?</summary><p>Windows sozlamalaridagi dasturlar ro‘yxatidan <span data-keep>«Yozaver»</span>ni topib, o‘chiring. Mac’da <span data-keep>Ö</span> menyusidan «Chiqish»ni bosib, ilovani <span data-keep>Applications</span> papkasidan savatga tashlang.</p></details>

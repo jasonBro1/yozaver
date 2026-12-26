@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Yozaver o‘girgich: kirill, lotin, yangi alifbo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Kirill, eski lotin va yangi alifbo orasida matn va Word fayllarini o‘giring. Bepul, telefonda ham ishlaydi, fayl hech qayerga yuborilmaydi.">
+<meta property="og:title" content="Matn va Word faylni yangi alifboga o‘giring">
+<meta property="og:description" content="Kirill, eski lotin, yangi alifbo. Bepul, telefonda ham ishlaydi, matningiz qurilmangizdan chiqmaydi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23005eb8'/%3E%3Ctext x='16' y='25' font-family='Arial' font-weight='700' font-size='25' text-anchor='middle' fill='white'%3EÖ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:#005eb8;--deep:#00478c;--sun:#ffd23f;--bg:light-dark(#fff,#0f1720);--ink:light-dark(#10202f,#eaf1f8);--soft:light-dark(#52626f,#a8b8c6);--line:light-dark(#cfdae4,#2b3a48);--tint:light-dark(#e4f0fb,#16283a);--link:light-dark(#005eb8,#7ab8f5)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(30px,4vw,46px);line-height:1.06;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.12;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:20px;line-height:1.3}
+a{color:var(--link)}[hidden]{display:none!important}
+button,.pick{font:600 16px/1.2 Figtree,"Segoe UI",sans-serif;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.hero{background:var(--blue);color:#fff;padding-top:18px}
+nav{display:flex;align-items:center;gap:8px 26px;flex-wrap:wrap;margin-bottom:clamp(24px,3.4vw,44px)}
+nav a{color:#fff;text-decoration:none;padding:10px 0;font-weight:600;font-size:16px}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav .logo{font-weight:800;font-size:20px;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{font-style:normal;background:#fff;color:var(--blue);width:34px;height:34px;border-radius:8px;display:grid;place-items:center;line-height:1}
+.lead{font-size:19px;margin:14px 0 26px;max-width:44em}
+
+.tool{background:#fff;color:#10202f;color-scheme:light;border-radius:16px;box-shadow:0 26px 0 -10px var(--deep);overflow:hidden}
+.to{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 18px;background:#e4f0fb}
+.to span{font-weight:600;color:#41525f}
+.to div{display:flex;flex-wrap:wrap;gap:6px}
+.to button{min-height:44px;padding:0 18px;border:0;border-radius:10px;background:#fff;color:#10202f}
+.to button[aria-pressed=true]{background:var(--blue);color:#fff}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pane{display:flex;flex-direction:column}.pane+.pane{border-left:1px solid #cfdae4}
+.pane header{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 10px 0 20px;font-size:15px;font-weight:600;color:#52626f}
+.pane header button{min-height:44px;border:0;background:none;color:#005eb8;padding:0 10px}
+textarea,#out{width:100%;flex:1;height:clamp(220px,40vh,420px);border:0;resize:none;background:none;color:#10202f;font:400 19px/1.55 Figtree,"Segoe UI",system-ui,sans-serif;padding:6px 20px 20px;margin:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+textarea:focus{outline:0}.pane:has(textarea:focus){box-shadow:inset 0 0 0 3px var(--sun)}
+#out{background:#f6fafe;flex:none}
+#out:empty::before{content:attr(data-bosh);color:#6b7a87}
+#out button{all:unset;cursor:pointer;background:#ffe9a3;border-radius:4px;box-shadow:0 2px 0 #d9a400}
+#out button:focus-visible{outline:3px solid #005eb8}
+.foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:14px 18px;border-top:1px solid #cfdae4;font-size:15px;color:#41525f}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;background:var(--sun);color:#10202f;font-weight:800;font-size:18px;text-decoration:none;border:0;border-radius:12px;padding:0 26px}.btn:hover{background:#ffde6e}
+.opt{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px}.opt label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}.opt input{width:20px;height:20px;accent-color:#005eb8;margin:0}
+
+.file{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px clamp(32px,6vw,80px);align-items:center}
+.file p{margin-top:12px;color:var(--soft);max-width:36em}
+.pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:190px;padding:24px;border:2px dashed var(--link);border-radius:16px;background:var(--tint);color:var(--ink);font-size:19px;font-weight:800}
+.pick small{font-weight:400;font-size:15px;color:var(--soft)}.pick.on{background:var(--sun);color:#10202f}
+#fayl{position:absolute;opacity:0;width:1px;height:1px}.pick:has(+ #fayl:focus-visible){outline:3px solid var(--sun);outline-offset:3px}
+#fayllar{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px}
+#fayllar li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:12px 14px;overflow-wrap:anywhere}
+#fayllar .btn{min-height:44px;font-size:16px;padding:0 18px}#fayllar small{display:block;color:var(--soft);font-size:15px}
+
+.why{background:var(--deep);color:#fff}
+.why ul{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(24px,4vw,56px)}
+.why li p{margin-top:6px;color:#d9eafa}
+footer{background:var(--blue);color:#fff}footer .in{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}footer a:not(.btn){color:#fff}footer p{margin-top:10px;font-size:15px}
+@media(max-width:860px){.two,.file,.why ul{grid-template-columns:minmax(0,1fr)}.pane+.pane{border-left:0;border-top:1px solid #cfdae4}textarea,#out{flex:none;height:210px;font-size:18px}}
+@media(max-width:600px){nav a:not(.logo):not(.uy){display:none}.to span{width:100%}.to div{width:100%}.to button{flex:1 1 auto;padding:0 10px}.foot .btn{width:100%}.lead{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="hero band"><div class="in">
+<nav><a class="logo" href="./"><i>Ö</i>Yozaver</a><a class="uy" href="./">Dastur</a><a href="guruh.html">Telegram guruh</a></nav>
+<h1>Matn va Word faylni yangi alifboga o‘giring</h1>
+<p class="lead">Kirill, eski lotin va yangi alifbo orasida istalgan tomonga. Matningiz qurilmangizdan chiqmaydi.</p>
+
+<div class="tool">
+<div class="to"><span id="tolab">Nimaga o‘giramiz?</span><div role="group" aria-labelledby="tolab" id="to"><button type="button" data-to="new" aria-pressed="true">Yangi alifbo</button><button type="button" data-to="old" aria-pressed="false">Eski lotin</button><button type="button" data-to="cyr" aria-pressed="false">Кирилл</button></div></div>
+<div class="two">
+<section class="pane"><header><label for="kir" id="kirn">Matningiz</label><button type="button" id="toz">Tozalash</button></header>
+<textarea id="kir" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Matnni shu yerga yozing yoki qo‘ying"></textarea></section>
+<section class="pane"><header><span id="chn">Yangi alifbo</span><button type="button" id="nus2">Nusxa olish</button></header>
+<div id="out" tabindex="0" role="region" aria-labelledby="chn" data-bosh="Natija shu yerda chiqadi"></div></section>
+</div>
+<div class="foot"><div><p id="hol" role="status"></p>
+<div class="opt"><label id="lsana"><input type="checkbox" id="sana" checked><span>Sanalarni imloga keltirish: <span id="sanan" style="white-space:nowrap">1995 йил → 1995-yil</span></span></label><label id="loddiy" hidden><input type="checkbox" id="oddiy">Oddiy apostrof: o'</label></div></div>
+<button type="button" class="btn" id="nus">Nusxa olish</button></div>
+</div>
+</div></header>
+
+<main>
+<section class="band"><div class="in file">
+<div><h2>Word faylni butunicha o‘giring</h2><p>Jadval, rasm, qalin harf va ranglar joyida qoladi. Asl faylingiz o‘zgarmaydi, yangi nusxasi yuklab olinadi. Yuqorida qaysi alifbo tanlangan bo‘lsa, fayl ham o‘shanga o‘giriladi.</p></div>
+<div><label class="pick" id="pick" for="fayl">Faylni tanlang yoki shu yerga tashlang<small>.docx va .txt, bir nechtasi ham bo‘ladi</small></label><input type="file" id="fayl" multiple accept=".docx,.txt,.srt,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><ul id="fayllar" role="status"></ul></div>
+</div></section>
+
+<section class="band why"><div class="in">
+<h2>Oddiy almashtirishdan farqi</h2>
+<ul>
+<li><h3>Rasmiy imlo bo‘yicha</h3><p>«цирк» → <b>sirk</b>, «милиция» → <b>militsiya</b>, «мавқеи» → <b>mavqeyi</b>. Qonunlarning kirill va lotin nusxalarida tekshirilgan.</p></li>
+<li><h3>Ko‘p uchraydigan xatoni tushunadi</h3><p>«маьлумот» deb yozilgan bo‘lsa ham, <b>maʼlumot</b> chiqadi. Havola, pochta manzili va rim raqamlariga tegmaydi.</p></li>
+<li><h3>Ikkilansa, aytadi</h3><p>Inglizcha yoki ruscha so‘zlar sariq bo‘lib turadi. Ustiga bossangiz, ikkinchi variantiga almashadi.</p></li>
+</ul>
+<p style="margin-top:26px;color:#d9eafa">Kirillga o‘girganda ayrim o‘zlashma so‘zlarda ь yoki ц xato chiqishi mumkin. Muhim hujjatni yuborishdan oldin bir o‘qib chiqing. Eski .doc faylni avval Word’da .docx qilib saqlang.</p>
+</div></section>
+</main>
+
+<footer class="band"><div class="in"><div><h2>Yozayotganda o‘zi almashsin desangiz</h2><p>Windows va Mac uchun Yozaver dasturi bor, foydalanish bepul. Xato topsangiz: <a href="guruh.html">t.me/yozaver_uz</a>. <a href="maxfiylik.html">Maxfiylik siyosati</a></p></div><a class="btn" href="./">Dasturni olish</a></div></footer>
+
+<script src="ogir.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), NOM={new:'Yangi alifbo',old:'Eski lotin',cyr:'Kirill'}, NAMUNA='Ўзбекистонда 2027 йил 22 апрелдан янги алифбо кучга киради. Шаҳар, чой, ғалаба, маьлумот, цирк сўзларини кўринг.';
+const SABAB={chet:'O‘zbekcha emasga o‘xshaydi, o‘girilmadi. Bossangiz, o‘giriladi.',rus:'Ruscha so‘zga o‘xshaydi. Bossangiz, asli qaytadi.',ikki:'Ikki xil yozilishi mumkin. Bossangiz, almashadi.',tirnoq:'Qo‘shtirnoq deb tushunildi, tekshirib ko‘ring.'};
+let to='new', plan=[], src='', timer;
+try{const s=localStorage.getItem('ogir-to');if(NOM[s])to=s}catch(e){}
+const opt=()=>({plain:$('oddiy').checked,sana:$('sana').checked});
+
+const show=()=>{
+  src=$('kir').value; if(src.normalize)src=src.normalize('NFC');
+  const from=src.trim()?Ogir.detect(src):'';
+  plan=Ogir.plan(src,to,opt());
+  const f=document.createDocumentFragment(); let at=0, buf='', n=0;
+  const flush=()=>{if(buf){f.append(buf);buf=''}};
+  for(const p of plan){
+    if(p.s<at)continue;
+    buf+=src.slice(at,p.s); at=p.e;
+    if(p.k&&n<300){flush();n++;const b=document.createElement('button');b.type='button';b.textContent=p.o;b.title=SABAB[p.k];if(p.alt)b.onclick=()=>{[p.o,p.alt]=[p.alt,p.o];b.textContent=p.o};f.append(b)}
+    else buf+=p.o;
+  }
+  buf+=src.slice(at); flush(); $('out').replaceChildren(f);
+  $('kirn').textContent=from?'Matningiz: '+NOM[from].toLowerCase():'Matningiz';
+  $('hol').textContent=!from?'':from===to&&!plan.some(p=>p.o!==src.slice(p.s,p.e))?'Matn allaqachon shu alifboda.':n?n+' ta so‘z sariq: bir ko‘rib qo‘ying.':'';
+};
+const pickTo=t=>{to=t;try{localStorage.setItem('ogir-to',t)}catch(e){}
+  for(const b of $('to').children)b.setAttribute('aria-pressed',b.dataset.to===t);
+  $('chn').textContent=NOM[t]; $('loddiy').hidden=t!=='old'; $('sanan').textContent=t==='cyr'?'1995-yil → 1995 йил':'1995 йил → 1995-yil'; show()};
+$('to').onclick=e=>{const b=e.target.closest('button');if(b)pickTo(b.dataset.to)};
+$('kir').oninput=()=>{clearTimeout(timer);timer=setTimeout(show,$('kir').value.length>50000?350:60)};
+$('sana').onchange=$('oddiy').onchange=show;
+$('toz').onclick=()=>{$('kir').value='';show();$('kir').focus()};
+let first=true; $('kir').addEventListener('focus',()=>{if(first&&$('kir').value===NAMUNA)$('kir').select();first=false});
+const copy=async b=>{
+  clearTimeout(timer);const cur=$('kir').value;if((cur.normalize?cur.normalize('NFC'):cur)!==src)show();
+  const t=Ogir.apply(src,plan); if(!t)return; let ok=true;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+  const o=b.textContent; if(o!=='Nusxa olish')return; b.textContent=ok?'Nusxa olindi':'Olinmadi, o‘zingiz belgilang'; setTimeout(()=>b.textContent='Nusxa olish',1600)};
+$('nus').onclick=()=>copy($('nus')); $('nus2').onclick=()=>copy($('nus2'));
+
+// Fayllar
+const XATO={eski:'Bu eski .doc fayl. Word’da oching, «Saqlash» → .docx ni tanlab saqlang va qayta tashlang.',parol:'Fayl parol bilan yopilgan. Parolini olib tashlab, qayta urinib ko‘ring.','word emas':'Bu Word fayli emasga o‘xshaydi.','zip emas':'Bu Word (.docx) fayli emas.'};
+const SUF={new:'yangi-alifbo',old:'eski-lotin',cyr:'kirill'};
+const save=(data,name,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.className='btn';a.textContent='Yuklab olish';return a};
+const one=async file=>{
+  const li=document.createElement('li'), d=document.createElement('div'), s=document.createElement('small'); d.textContent=file.name; s.textContent='O‘girilmoqda…'; d.append(s); li.append(d); $('fayllar').prepend(li);
+  const t=to, o=opt(), dot=file.name.lastIndexOf('.'), ext=file.name.slice(dot).toLowerCase(), name=file.name.slice(0,dot>0?dot:undefined)+' ('+SUF[t]+')';
+  await new Promise(r=>setTimeout(r,30));
+  try{
+    if(file.size>80e6)throw new Error('katta');
+    const b=new Uint8Array(await file.arrayBuffer());
+    if(ext==='.txt'||ext==='.srt'){
+      let x; try{x=new TextDecoder('utf-8',{fatal:true}).decode(b)}catch(e){x=new TextDecoder(b[0]===255&&b[1]===254?'utf-16le':'windows-1251').decode(b)}
+      li.append(save(Ogir.convert(x,t,o),name+ext,'text/plain;charset=utf-8')); s.textContent='Tayyor: '+NOM[t].toLowerCase();
+    }else{
+      const r=await OgirWord.convertDocx(b,t,o);
+      li.append(save(r.bytes,name+'.docx','application/vnd.openxmlformats-officedocument.wordprocessingml.document'));
+      s.textContent=r.words?'Tayyor: '+NOM[t].toLowerCase()+', '+r.words.toLocaleString('ru')+' ta so‘z'+(r.marks?'. '+r.marks+' ta so‘z o‘zbekcha emasga o‘xshaydi, bir ko‘rib chiqing':''):'Faylda matn topilmadi. Rasmdagi yozuv o‘girilmaydi.';
+    }
+  }catch(e){s.textContent=XATO[e.message]||(e.message==='katta'?'Fayl juda katta (80 MB dan ko‘p).':'Faylni o‘qib bo‘lmadi. U buzilgan bo‘lishi mumkin.')}
+};
+const all=async fs=>{for(const f of fs)await one(f)};
+$('fayl').onchange=e=>{all([...e.target.files]);e.target.value=''};
+const P=$('pick'); let depth=0;
+addEventListener('dragover',e=>{if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+addEventListener('dragenter',e=>{if([...e.dataTransfer.types].includes('Files')){depth++;P.classList.add('on')}});
+addEventListener('dragleave',()=>{if(depth&&!--depth)P.classList.remove('on')});
+addEventListener('drop',e=>{depth=0;P.classList.remove('on');if(e.dataTransfer.files.length){e.preventDefault();all([...e.dataTransfer.files])}});
+
+$('kir').value=NAMUNA; pickTo(to);
+}
+</script>
+</body>
+</html>
